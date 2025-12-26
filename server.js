@@ -44,6 +44,29 @@ app.use('/api/locations', locationRoutes);
 app.use('/api/maps', mapsRoutes);
 app.use('/api/admins', adminRoutes);
 
+// API root endpoint
+app.get('/api', (req, res) => {
+  res.json({ 
+    status: 'OK', 
+    message: 'Munqeth API Server',
+    version: '1.0.0',
+    endpoints: {
+      health: '/api/health',
+      users: '/api/users',
+      products: '/api/products',
+      orders: '/api/orders',
+      drivers: '/api/drivers',
+      advertisements: '/api/advertisements',
+      cards: '/api/cards',
+      supermarkets: '/api/supermarkets',
+      images: '/api/images',
+      locations: '/api/locations',
+      maps: '/api/maps',
+      admins: '/api/admins'
+    }
+  });
+});
+
 // Health check
 app.get('/api/health', (req, res) => {
   res.json({ status: 'OK', message: 'Server is running' });
